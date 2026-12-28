@@ -1,40 +1,29 @@
 mixed-port: 7890
 allow-lan: false
-bind-address: '*'
 mode: rule
 log-level: info
 ipv6: false
+dns:
+  enable: true
+  nameserver:
+    - https://223.5.5.5/dns-query
+    - https://doh.pub/dns-query
+  fallback:
+    - https://1.1.1.1/dns-query
 proxies:
-- name: 直连-美国家宽-住宅节点-保活中
-  type: http
-  server: 06hbtu3g4cj44rh1k1lvn4pcvgfucbphn2ektuhc1u2db0cpopt1n4634o.by-us-fmt-5-edge-4.bringyour.com
-  port: 7149
-  tls: true
-  skip-cert-verify: false
-  udp: false
+  - name: "直连-美国家宽-住宅节点"
+    type: http
+    server: 06hbtu3g4cj44rh1k1lvn4pcvgfucbphn2ektuhc1u2db0cpopt1n4634o.by-us-fmt-5-edge-4.bringyour.com
+    port: 7149
+    tls: true
+    skip-cert-verify: false
 proxy-groups:
-- name: 日常自动
-  type: fallback
-  url: https://www.gstatic.com/generate_204
-  interval: 300
-  timeout: 15000
-  lazy: true
-  proxies:
-  - 直连-美国家宽-住宅节点-保活中
-  - REJECT
-- name: 账号优选
-  type: select
-  proxies:
-  - 直连-美国家宽-住宅节点-保活中
-  - REJECT
-- name: 全部家宽
-  type: select
-  proxies:
-  - 直连-美国家宽-住宅节点-保活中
-  - DIRECT
-fake-ip-filter:
-- '*.lan'
-- '*.local'
-- localhost.ptlogin2.qq.com
-- +.cn
-- +.baidu.com
+  - name: "日常自动"
+    type: select
+    proxies:
+      - "直连-美国家宽-住宅节点"
+      - DIRECT
+rules:
+  - DOMAIN-SUFFIX,cn,DIRECT
+  - GEOIP,CN,DIRECT
+  - MATCH,日常自动
