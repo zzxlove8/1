@@ -1,0 +1,32 @@
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+ipv6: false
+dns:
+  enable: true
+  nameserver:
+    - https://223.5.5.5/dns-query
+    - https://doh.pub/dns-query
+  fallback:
+    - https://1.1.1.1/dns-query
+proxies:
+  - name: "直连-日本家宽-住宅节点"
+    type: http
+    server: 06hbunfabk3c76rqsc8a99ma4ui1l0ir2vg3jv4bg9o1ljdudfja3jrjt8.by-us-fmt-5-edge-4.bringyour.com
+    port: 7161
+    tls: true
+    skip-cert-verify: false
+proxy-groups:
+  - name: "日常自动"
+    type: select
+    proxies:
+      - "直连-日本家宽-住宅节点"
+      - DIRECT
+rules:
+  - DOMAIN-SUFFIX,cn,DIRECT
+  - GEOIP,CN,DIRECT
+  - AND,((NETWORK,UDP),(DST-PORT,3478-3479/5349)),REJECT
+  - AND,((NETWORK,UDP),(DST-PORT,19302-19310)),REJECT
+  - AND,((NETWORK,UDP),(DST-PORT,443)),REJECT
+  - MATCH,日常自动
