@@ -11,17 +11,17 @@ dns:
   fallback:
     - https://1.1.1.1/dns-query
 proxies:
-  - name: "直连-台湾家宽-住宅节点"
+  - name: "直连-日本家宽-住宅节点"
     type: http
-    server: 06hbudtk06cvtca8nure0bk21t9bahe7916lpp27o2v9cs2djab3h1atcg.by-us-fmt-5-edge-3.bringyour.com
-    port: 7119
+    server: 06hbui9ppbms7mt4p1ekdv775lsmphr2jgmg749ebtm4lgkj1feu7pim3o.by-us-fmt-5-edge-0.bringyour.com
+    port: 7125
     tls: true
     skip-cert-verify: false
 proxy-groups:
   - name: "日常自动"
     type: select
     proxies:
-      - "直连-台湾家宽-住宅节点"
+      - "直连-日本家宽-住宅节点"
       - DIRECT
 rules:
   - DOMAIN-SUFFIX,cn,DIRECT
