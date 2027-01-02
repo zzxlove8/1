@@ -1,0 +1,32 @@
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+ipv6: false
+dns:
+  enable: true
+  nameserver:
+    - https://223.5.5.5/dns-query
+    - https://doh.pub/dns-query
+  fallback:
+    - https://1.1.1.1/dns-query
+proxies:
+  - name: "直连-台湾家宽-住宅节点"
+    type: http
+    server: 06hd92f5k0m525kqav60e32g0elgkoq9apr3tr27bqfdhnhtt5tm7ptmkg.by-us-fmt-5-edge-8.bringyour.com
+    port: 7167
+    tls: true
+    skip-cert-verify: false
+proxy-groups:
+  - name: "日常自动"
+    type: select
+    proxies:
+      - "直连-台湾家宽-住宅节点"
+      - DIRECT
+rules:
+  - DOMAIN-SUFFIX,cn,DIRECT
+  - GEOIP,CN,DIRECT
+  - AND,((NETWORK,UDP),(DST-PORT,3478-3479/5349)),REJECT
+  - AND,((NETWORK,UDP),(DST-PORT,19302-19310)),REJECT
+  - AND,((NETWORK,UDP),(DST-PORT,443)),REJECT
+  - MATCH,日常自动

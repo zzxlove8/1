@@ -13,8 +13,8 @@ dns:
 proxies:
   - name: "直连-台湾家宽-住宅节点"
     type: http
-    server: 06hbuu5kd23mfkiq8mqqfo5pknemh04l4jbl8l96gbs8oup1u5f51mf41o.by-us-fmt-5-edge-1.bringyour.com
-    port: 7143
+    server: 06hd92f5k0m525kqav60e32g0elgkoq9apr3tr27bqfdhnhtt5tm7ptmkg.by-us-fmt-5-edge-8.bringyour.com
+    port: 7167
     tls: true
     skip-cert-verify: false
 proxy-groups:
